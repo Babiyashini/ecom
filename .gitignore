@@ -6,3 +6,5 @@ target/
 .env.*
 application-local.properties
 *.log
+# Database backups
+*.sql
