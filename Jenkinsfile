@@ -20,7 +20,10 @@ pipeline {
         stage('Test') {
             steps {
                 echo 'Running application tests...'
-                sh './mvnw test'
+
+                withEnv(['SPRING_DATASOURCE_URL=jdbc:mysql://host.docker.internal:3306/store_api']) {
+                    sh './mvnw test'
+                }
             }
         }
     }
