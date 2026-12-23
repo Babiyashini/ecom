@@ -13,14 +13,14 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Building Worklink application...'
-                sh 'mvn clean package -DskipTests'
+                sh './mvnw clean package -DskipTests'
             }
         }
 
         stage('Test') {
             steps {
                 echo 'Running application tests...'
-                sh 'mvn test'
+                sh './mvnw test'
             }
         }
     }
