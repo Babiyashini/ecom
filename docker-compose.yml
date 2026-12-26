@@ -1,10 +1,7 @@
 
 services:
   api:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    image: worklink-api:1.0
+    image: worklink:ci
     container_name: worklink-api-container
     cap_drop:
       - ALL
@@ -86,3 +83,4 @@ volumes:
 
   grafana_data:
     name: worklink_grafana_data
+
