@@ -47,5 +47,13 @@ pipeline {
                 '''
             }
         }
+
+        stage('Archive Docker Image') {
+            steps {
+                echo 'Saving Worklink OCI image as a Jenkins artifact...'
+
+                archiveArtifacts artifacts: 'worklink-image.tar', fingerprint: true
+            }
+        }
     }
 }
