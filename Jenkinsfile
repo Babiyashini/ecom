@@ -1,4 +1,3 @@
-
 pipeline {
     agent {
         label 'bkagent-final'
@@ -26,6 +25,26 @@ pipeline {
                 withEnv(['SPRING_DATASOURCE_URL=jdbc:mysql://host.docker.internal:3306/store_api']) {
                     sh './mvnw test'
                 }
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                echo 'Building Worklink Docker image using BuildKit...'
+
+                sh '''
+                    buildctl \
+                        --addr tcp://buildkit:1234 \
+                        --tlscacert /home/jenkins/buildkit-certs/ca.pem \
+                        --tlscert /home/jenkins/buildkit-certs/client-cert.pem \
+                        --tlskey /home/jenkins/buildkit-certs/client-key.pem \
+                        build \
+                        --frontend dockerfile.v0 \
+                        --local context=. \
+                        --local dockerfile=. \
+                        --opt filename=Dockerfile \
+                        --output type=oci,name=docker.io/library/worklink:ci,dest=worklink-image.tar
+                '''
             }
         }
     }
