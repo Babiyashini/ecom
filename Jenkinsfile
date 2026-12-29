@@ -1,3 +1,4 @@
+
 pipeline {
     agent {
         label 'bkagent-final'
@@ -22,7 +23,9 @@ pipeline {
             steps {
                 echo 'Running application tests...'
 
-                withEnv(['SPRING_DATASOURCE_URL=jdbc:mysql://host.docker.internal:3306/store_api']) {
+                withEnv([
+                    'SPRING_DATASOURCE_URL=jdbc:mysql://host.docker.internal:3306/store_api'
+                ]) {
                     sh './mvnw test'
                 }
             }
@@ -39,6 +42,7 @@ pipeline {
                         --tlscert /home/jenkins/buildkit-certs/client-cert.pem \
                         --tlskey /home/jenkins/buildkit-certs/client-key.pem \
                         build \
+                        --no-cache \
                         --frontend dockerfile.v0 \
                         --local context=. \
                         --local dockerfile=. \
@@ -52,7 +56,10 @@ pipeline {
             steps {
                 echo 'Saving Worklink OCI image as a Jenkins artifact...'
 
-                archiveArtifacts artifacts: 'worklink-image.tar', fingerprint: true
+                archiveArtifacts(
+                    artifacts: 'worklink-image.tar',
+                    fingerprint: true
+                )
             }
         }
     }
