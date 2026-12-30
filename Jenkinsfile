@@ -1,7 +1,7 @@
 
 pipeline {
     agent {
-        label 'bkagent-final'
+        label 'bkagent-linux'
     }
 
     stages {
@@ -37,10 +37,11 @@ pipeline {
 
                 sh '''
                     buildctl \
-                        --addr tcp://buildkit:1234 \
-                        --tlscacert /home/jenkins/buildkit-certs/ca.pem \
-                        --tlscert /home/jenkins/buildkit-certs/client-cert.pem \
-                        --tlskey /home/jenkins/buildkit-certs/client-key.pem \
+                        --addr tcp://127.0.0.1:1234 \
+                        --tlsservername buildkit \
+                        --tlscacert /home/yashi/jenkins-agent-2/buildkit-certs/ca.pem \
+                        --tlscert /home/yashi/jenkins-agent-2/buildkit-certs/client-cert.pem \
+                        --tlskey /home/yashi/jenkins-agent-2/buildkit-certs/client-key.pem \
                         build \
                         --no-cache \
                         --frontend dockerfile.v0 \
