@@ -73,7 +73,7 @@ pipeline {
 
                     DEPLOY_DIR="/mnt/f/spring-api-starter store/ecom"
                     IMAGE="worklink:ci"
-                    BACKUP_IMAGE="worklink:rollback:${BUILD_NUMBER}"
+                    BACKUP_IMAGE="worklink:rollback-${BUILD_NUMBER}"
 
                     cd "$DEPLOY_DIR"
 
