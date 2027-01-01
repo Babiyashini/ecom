@@ -24,7 +24,7 @@ pipeline {
                 echo 'Running application tests...'
 
                 withEnv([
-                    'SPRING_DATASOURCE_URL=jdbc:mysql://host.docker.internal:3306/store_api'
+                    'SPRING_DATASOURCE_URL=jdbc:mysql://127.0.0.1:3306/store_api'
                 ]) {
                     sh './mvnw test'
                 }
